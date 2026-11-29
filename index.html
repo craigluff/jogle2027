@@ -110,6 +110,12 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid va
 .strava{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:22px;background:#fc4c02;color:#fff;font-weight:600;text-decoration:none;margin-top:auto}
 .strava[aria-disabled=true]{background:#c9ced3;pointer-events:none}
 .strava svg{width:18px;height:18px}
+.classified{flex:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:22px;background:#2f3a2d;color:#e9e3d3;position:relative;min-height:300px}
+.classified h4{font:800 26px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0;color:#fff;max-width:16ch}
+.classified p{margin:0!important;padding:0!important;text-align:left!important;color:#cfc8b6!important;font-size:16px!important}
+.classified .redact{display:block;height:12px;background:#111;border-radius:2px;margin:4px 0}
+.stamp{position:absolute;top:16px;right:14px;transform:rotate(8deg);border:3px solid #e5533b;color:#e5533b;font:800 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;padding:5px 8px;border-radius:4px}
+.strava.nope{background:#2f3a2d;color:#cfc8b6;pointer-events:none}
 .train .lede2{max-width:62ch;color:var(--mute);margin-top:8px}
 
 /* charity */
@@ -171,7 +177,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="band train" id="training" aria-labelledby="training-h">
  <div class="wrap">
   <h2 id="training-h">Training</h2>
-  <p class="lede2">940 miles doesn’t ride itself. Here’s how each of us is getting the legs ready, straight from Strava.</p>
+  <p class="lede2">940 miles doesn’t ride itself. Here’s how each of us is getting the legs ready, straight from Strava. Well, mostly.</p>
   <div class="tcards" id="trainlist"></div>
  </div>
 </section>
@@ -206,7 +212,7 @@ const START=new Date('2027-07-11T07:00:00+01:00');
 const RIDERS=[
  {name:'Craig',kit:'#ffc93c',strava:'https://www.strava.com/athletes/5790491',feed:'https://www.strava.com/athletes/5790491/latest-rides/2f2ea56f58439acd27fe51a9d6e4ccc56f5c29b2',img:'img/craig.jpg?v=2',line:'Organiser, route planner and keeper of the snack budget.'},
  {name:'Jeremy',kit:'#e5533b',strava:'',feed:'',img:'img/jeremy.jpg',line:'Chief morale officer, the one keeping spirits up and legs turning when the miles start to bite.'},
- {name:'Paul',kit:'#4fa3d1',strava:'',feed:'',line:'Timekeeper. Ex-Forces, keeping us on schedule and making sure we all reach Land’s End in one piece.'}];
+ {name:'Paul',kit:'#4fa3d1',secret:true,strava:'',feed:'',line:'Timekeeper. Ex-Forces, keeping us on schedule and making sure we all reach Land’s End in one piece.'}];
 // Draft itinerary. Each day: finish town, draft miles, via points [name,lat,lon]. track: [[lat,lon,ele],...] from GPX.
 const JOG=['John o’ Groats',58.644,-3.070];
 const DAYS=[
@@ -348,12 +354,14 @@ function setTrack(d,tr){
 DAYS.forEach(d=>{if(d.track)setTrack(d,d.track)});
 
 function renderRiders(){
- const avatar=r=>r.img?`<img src="${r.img}" alt="${esc(r.name)}" width="72" height="72">`:`<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="${r.kit}"/><circle cx="20" cy="46" r="10" fill="none" stroke="#0f2f47" stroke-width="3"/><circle cx="52" cy="46" r="10" fill="none" stroke="#0f2f47" stroke-width="3"/><path d="M20 46l10-16h14l8 16M30 30l6 16h-16M44 30l-3-6h-6" fill="none" stroke="#0f2f47" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+ const SECRET='<svg viewBox="0 0 72 72" role="img" aria-label="Identity classified"><circle cx="36" cy="36" r="36" fill="#3d4a3a"/><path d="M36 13c-10 0-17 8-17 19 0 6 2 11 5 14-6 3-10 8-11 14 6 7 14 11 23 11s17-4 23-11c-1-6-5-11-11-14 3-3 5-8 5-14 0-11-7-19-17-19z" fill="#111"/><rect x="24" y="29" width="24" height="7" rx="3.5" fill="#d9c7a3"/><circle cx="30" cy="32.5" r="1.8" fill="#111"/><circle cx="42" cy="32.5" r="1.8" fill="#111"/></svg>';
+ const avatar=r=>r.secret?SECRET:r.img?`<img src="${r.img}" alt="${esc(r.name)}" width="72" height="72">`:`<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="${r.kit}"/><circle cx="20" cy="46" r="10" fill="none" stroke="#0f2f47" stroke-width="3"/><circle cx="52" cy="46" r="10" fill="none" stroke="#0f2f47" stroke-width="3"/><path d="M20 46l10-16h14l8 16M30 30l6 16h-16M44 30l-3-6h-6" fill="none" stroke="#0f2f47" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
  $('#riderlist').innerHTML=RIDERS.map(r=>`<article class="rider" style="--kit:${r.kit}">${avatar(r)}<h3>${esc(r.name)}</h3><p>${esc(r.line)}</p></article>`).join('');
  const SV='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 17.9l-2.1-4.1h-3l5.1 10 5.1-10h-3zM10.4 8.1l2.8 5.5h4.1L10.4 0 3.5 13.6h4.1z"/></svg>';
  $('#trainlist').innerHTML=RIDERS.map(r=>{
   const feed=r.feed?`<iframe src="${esc(r.feed)}" height="${/activity-summary/.test(r.feed)?160:454}" scrolling="no" title="${esc(r.name)}’s recent activities on Strava" loading="lazy"></iframe>`:`<p>${r.strava?'Recent rides will appear here soon.':'Strava profile coming soon.'}</p>`;
   const link=r.strava?`<a class="strava" href="${esc(r.strava)}" target="_blank" rel="noopener">${SV}Follow ${esc(r.name)} on Strava</a>`:`<a class="strava" aria-disabled="true">${SV}Strava link coming soon</a>`;
+  if(r.secret)return `<article class="tcard" style="--kit:${r.kit}"><header>${avatar(r)}<h3>${esc(r.name)}</h3></header><div class="tfeed classified"><span class="stamp">CLASSIFIED</span><h4>Secret special forces training</h4><p>If we told you, we’d have to…</p><span class="redact" style="width:92%"></span><span class="redact" style="width:74%"></span><span class="redact" style="width:85%"></span><span class="redact" style="width:40%"></span></div><span class="strava nope">No Strava. Obviously.</span></article>`;
   return `<article class="tcard" style="--kit:${r.kit}"><header>${avatar(r)}<h3>${esc(r.name)}</h3></header><div class="tfeed">${feed}</div>${link}</article>`}).join('');
 }
 function select(i,push){
