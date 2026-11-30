@@ -1,0 +1,8 @@
+2000-01-01 paste-livetrack-link-here
+#
+# HOW TO UPDATE (each riding day, takes about a minute):
+# 1. Start LiveTrack on the Edge and copy the link from the Garmin Connect app.
+# 2. Replace the FIRST line above with today's date and the link, separated by a space, e.g.
+#    2027-06-27 https://livetrack.garmin.com/session/xxxx/token/yyyy
+# 3. Commit. The "Follow us live" button on the site switches on for that day only.
+# Leave these lines starting with # as they are.
