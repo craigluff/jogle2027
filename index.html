@@ -180,10 +180,29 @@ footer{background:#1d2326;color:#cfc8bb}
 .igbtn svg{width:22px;height:22px}
 @media(max-width:760px){.insta .igcard{grid-template-columns:1fr}.igtext{padding:4px 6px 10px}}
 
+.causes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.cause{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;box-shadow:0 12px 30px -22px #2b241855}
+.cause .logo{height:72px;display:flex;align-items:center;margin-bottom:14px}
+.cause .logo img{max-height:72px;max-width:220px;object-fit:contain}
+.cause .logo span{display:none}
+.cause .logo.nologo{height:auto;margin-bottom:8px}
+.cause .logo.nologo span{display:none}
+.cause h3{font:600 24px/1.15 "Fraunces",Georgia,serif;margin:0 0 8px}
+.cause p{font-size:16px;color:#4b5559;margin:0 0 14px;flex:1}
+.cause .more{color:#c8502f;font-weight:600;text-decoration:none}
+.cause .more:hover{text-decoration:underline}
+.sponsor{margin-top:18px;background:#1d2326;color:#fff;border-radius:18px;padding:clamp(20px,3vw,32px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.sponsor .eyebrow{color:#ffd6a8}
+.sponsor .big{font:600 clamp(30px,4vw,44px)/1 "Fraunces",Georgia,serif;margin:0 0 6px}
+.sponsor p{margin:0;color:#cfc8bb}.sponsor .big{color:#fff}
+.sponsorbtn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:25px;background:#c8502f;color:#fff;font-weight:700;text-decoration:none;font-size:17px}
+.sponsorbtn:hover{background:#e0613d}
+.navsponsor{background:#c8502f;color:#fff!important;border-radius:18px;padding:6px 14px!important;opacity:1!important}
+@media(max-width:760px){.causes{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><div class="wrap"><b>JOGLE <span>2027</span></b><a href="#route">Day by day</a><a href="#riders">Riders</a><a href="#training">Training</a><a href="#follow">Follow</a><a href="#charity">Charity</a></div></nav>
+<nav aria-label="Sections"><div class="wrap"><b>JOGLE <span>2027</span></b><a href="#route">Day by day</a><a href="#riders">Riders</a><a href="#training">Training</a><a href="#follow">Follow</a><a href="#charity">Charity</a><a class="navsponsor" href="https://www.justgiving.com/team/jogle2027" target="_blank" rel="noopener">Sponsor us</a></div></nav>
 
 <header class="hero band"><div class="herophoto" role="img" aria-label="Three riders on a Highland road"></div>
  <div class="wrap">
@@ -243,19 +262,24 @@ footer{background:#1d2326;color:#cfc8bb}
 <section class="band charity" id="charity" aria-labelledby="charity-h">
  <div class="wrap">
   <h2 id="charity-h">Riding for a cause</h2>
-  <div class="grid">
-   <div>
-    <p>We’re thinking about turning the miles into money for a charity close to our hearts. Once we’ve picked one, this is where you’ll find who we’re supporting, why it matters to us and how to sponsor us.</p>
-    <p>Got a suggestion? We’d love to hear it.</p>
-    <ul class="ideas" aria-label="What this section will show"><li>The charity and why we chose it</li><li>Fundraising target</li><li>Sponsor link</li><li>Thank-you wall</li></ul>
-   </div>
-   <div class="meter" aria-label="Fundraising progress">
-    <small>Raised so far</small>
-    <div class="big">£0</div>
-    <div class="bar"><i style="--p:0%"></i></div>
-    <small>Target to be confirmed</small><br>
-    <a class="btn" href="#charity" aria-disabled="true">Sponsor page coming soon</a>
-   </div>
+  <p class="lede2">We’re turning every mile into money for two charities that matter a great deal to us. Every pound you give goes straight to them, and every donation helps keep our legs turning on the long days and big hills.</p>
+  <div class="causes">
+   <article class="cause">
+    <div class="logo"><img src="img/macmillan-logo.png" alt="Macmillan Cancer Support" onerror="this.parentNode.classList.add('nologo');this.remove()"><span>Macmillan Cancer Support</span></div>
+    <h3>Macmillan Cancer Support</h3>
+    <p>Macmillan helps everyone living with cancer get the medical, emotional, practical and financial support they need, from diagnosis through treatment and beyond. With more people being diagnosed every year, their nurses, helpline and support services have never been needed more.</p>
+    <a class="more" href="https://www.macmillan.org.uk" target="_blank" rel="noopener">macmillan.org.uk →</a>
+   </article>
+   <article class="cause">
+    <div class="logo"><img src="img/turn-to-starboard-logo.png" alt="Turn to Starboard" onerror="this.parentNode.classList.add('nologo');this.remove()"><span>Turn to Starboard</span></div>
+    <h3>Turn to Starboard</h3>
+    <p>The Forces’ sailing charity, based in Falmouth, Cornwall. Turn to Starboard uses sailing to help serving and former armed forces personnel and their families rebuild their lives after the impact of military service. It feels fitting that our ride finishes in Cornwall, the charity’s home.</p>
+    <a class="more" href="https://www.turntostarboard.co.uk" target="_blank" rel="noopener">turntostarboard.co.uk →</a>
+   </article>
+  </div>
+  <div class="sponsor">
+   <div><p class="eyebrow">Team JOGLE 2027 on JustGiving</p><p class="big">Sponsor us</p><p>Donate through our team page and pick either charity. Thank you!</p></div>
+   <a class="btn sponsorbtn" href="https://www.justgiving.com/team/jogle2027" target="_blank" rel="noopener">Donate on JustGiving →</a>
   </div>
  </div>
 </section>
